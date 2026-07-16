@@ -2,7 +2,7 @@
     VS CODE RESUME BANNER
 ==================================================*/
 
-.code-banner{
+.code-banner {
     display:flex;
     justify-content:center;
     align-items:center;
@@ -219,6 +219,10 @@
 ==================================================*/
 
 @media (max-width:768px){
+
+    .code-banner {
+        height: 25dvh;
+    }
 
     .code{
         font-size:.82rem;
