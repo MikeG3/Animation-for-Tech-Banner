@@ -20,24 +20,29 @@ const files = [
 
         lines:
             [
-                'public class MichaelGarner',
+                'public class Michael_Garner',
                 '{',
                 '    public const string Title =',
                 '        "Software Engineer and Multi-Disciplinary Technologist";',
-                '',
                 '    // Passionate about creating solutions that improve lives',
                 '    // through software, engineering and automation.',
-                '',
                 '    // People-first philosophy.',
-                '    // Integrity before profit.',
-                '',
-                '    // Experienced in software engineering,',
-                '    // electronics, repair and diagnostics,',
-                '    // and automated electro-mechanical systems.',
-                '',
-                '    // I enjoy solving complex problems',
-                '    // with practical, elegant solutions.',
                 '}'
+            ]
+    },
+
+     {
+        name: "Credentials.cs",
+
+        lines:
+            [
+                'public string[] Credentials = {',
+                '    // B. Eng. ',
+                '    "Software Engineering"',
+                '    // DEP / AVS ',
+                '    "Automated Systems Electro-Mechanic";',
+                '    //15+ Years Experience',
+                '    "Electronic Technician"; }'
             ]
     },
 
@@ -46,24 +51,13 @@ const files = [
 
         lines:
             [
-                'public string[] Technologies =',
+              'public class Technologies',
                 '{',
-                '    "C#",',
-                '    ".NET",',
-                '    "Power Platform",',
-                '    "Power Apps",',
-                '    "Power Automate",',
-                '    "PowerShell",',
-                '    "SharePoint",',
-                '    "SQL",',
-                '    "JavaScript",',
-                '    "TypeScript",',
-                '    "HTML",',
-                '    "CSS",',
-                '    "Git",',
-                '    "Azure",',
-                '    "REST APIs"',
-                '};'
+                    'string[] Languages = { "C", "C++", "C#", "Java", "TypeScript", "Python", "SQL" };',
+                    'string[] Web = { "HTML", "CSS", "JavaScript", "PHP", "XML" };',
+                    'string[] Microsoft = { "Power Platform", "PowerShell", ".NET", "SharePoint", "M365", "Azure" };',
+                    'string[] Tools = { "Django", "React", "React Native", "Flask", "GitHub" };',
+                '}'
             ]
     }
 
@@ -96,11 +90,9 @@ function colourize(text) {
 
 function type() {
 
-    const currentLines =
-        files[currentFile].lines;
+    const currentLines = files[currentFile].lines;
+    const currentLine = currentLines[line];
 
-    const currentLine =
-        currentLines[line];
     if (line >= currentLines.length) {
         currentFile++;
 
@@ -113,10 +105,7 @@ function type() {
 
             line = 0;
             character = 0;
-
-            fileName.textContent =
-                files[currentFile].name;
-
+            fileName.textContent = files[currentFile].name;
             type();
 
         }, 4000);
@@ -125,23 +114,15 @@ function type() {
     }
 
 
-
     character++;
 
-    const visible =
-        currentLine.substring(0, character);
-
-    const html =
-        colourize(visible);
-
-    const lines =
-        currentLines
-            .slice(0, line)
+    const visible = currentLine.substring(0, character);
+    const html = colourize(visible);
+    const lines = currentLines.slice(0, line)
 
     lines.push(html + '<span class="cursor"></span>');
 
-    codeElement.innerHTML =
-        lines.join("\n");
+    codeElement.innerHTML = lines.join("\n");
 
     if (character < currentLine.length) {
         setTimeout(type,
@@ -150,7 +131,6 @@ function type() {
     else {
         character = 0;
         line++;
-
         setTimeout(type, 250);
     }
 }
