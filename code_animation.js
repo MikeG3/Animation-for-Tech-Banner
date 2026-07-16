@@ -42,7 +42,8 @@ const files = [
                 '    // DEP / AVS ',
                 '    "Automated Systems Electro-Mechanic";',
                 '    //15+ Years Experience',
-                '    "Electronic Technician"; }'
+                '    "Electronic Technician";',
+            '}'
             ]
     },
 
